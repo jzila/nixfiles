@@ -10,7 +10,6 @@ let
   pkgs-jzila = inputs.pkgs-jzila or null;
   beads-fixed = inputs.beads-fixed or null;
   wifitui = inputs.wifitui or null;
-  jzila-derivations = inputs.jzila-derivations or null;
 
   nvim = inputs.nvim;
   vimdiff = pkgs.writeShellScriptBin "vimdiff" ''exec nvim -d "$@"'';
@@ -60,11 +59,10 @@ let
     # and threaded through as localPkgs.
     localPkgs.roborev-bin
     localPkgs.kata-bin
+    localPkgs.claude-code-bin
+    localPkgs.codex-bin
   ] ++ [
     pkgs.postgresql
-  ] ++ lib.optionals (jzila-derivations != null) [
-    jzila-derivations.packages.${system}.claude-code
-    jzila-derivations.packages.${system}.codex
   ];
 
   # Linux-only packages
