@@ -445,11 +445,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794643943,
-        "narHash": "sha256-7aLhuzNB4yhA/45O0wifMSKZQYx2voT1gRc1WD3AzFA=",
+        "lastModified": 1796976940,
+        "narHash": "sha256-O/sFyliT3HCaG3vFWqbyKVyrlRp4eFR2vh+mRLLiIgo=",
         "owner": "jzila",
         "repo": "nix-derivations",
-        "rev": "930a3eed47948c9bd427e4fb435ec70124216e5c",
+        "rev": "9bc4cf4bf7c8419f2d0515838be3cccc763e1edc",
         "type": "github"
       },
       "original": {
