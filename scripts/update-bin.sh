@@ -25,8 +25,20 @@
 #     "verify": "zeditor --version"
 #   }
 #
-# Reads the requested (or latest) release from the GitHub API, prefetches one
-# asset per system with `nix store prefetch-file`, and rewrites sources.json.
+# Tags are taken to be v<version> unless "tagPrefix" says otherwise (codex-bin:
+# "rust-v"). A package released somewhere other than GitHub names, in place of
+# "repo", a "latest" URL that returns the current version as plain text and a
+# "url" template for its files:
+#
+#   "update": {
+#     "latest": "https://example.com/releases/latest",
+#     "url": "https://example.com/releases/${version}/${arch}/tool",
+#     "arches": {"aarch64-darwin": "darwin-arm64", "x86_64-linux": "linux-x64"},
+#     "verify": "tool --version"
+#   }
+#
+# Looks up the requested (or latest) release, prefetches one file per system
+# with `nix store prefetch-file`, and rewrites sources.json.
 #
 # Usage:
 #   ./scripts/update-bin.sh <pkg> [version] [--force]   # one package
@@ -48,7 +60,7 @@ BOLD='\033[1m'
 RESET='\033[0m'
 
 usage() {
-  sed -n '2,34p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,46p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 all=0
@@ -95,20 +107,26 @@ update_one() {
     return 1
   fi
 
-  local repo asset verify
+  local repo latest template tag_prefix verify
   repo="$(jq -r '.update.repo // empty' "$sources")"
-  if [[ -z "$repo" ]]; then
+  latest="$(jq -r '.update.latest // empty' "$sources")"
+  if [[ -z "$repo" && -z "$latest" ]]; then
     echo "${prefix}pkgs/$pkg/sources.json has no update block, skipping" >&2
     return 1
   fi
-  asset="$(jq -r '.update.asset // empty' "$sources")"
+  template="$(jq -r '.update.asset // .update.url // empty' "$sources")"
+  tag_prefix="$(jq -r '.update.tagPrefix // "v"' "$sources")"
   verify="$(jq -r '.update.verify // empty' "$sources")"
 
   if [[ -z "$version" ]]; then
     echo "${prefix}Looking up the latest $pkg release..."
-    local tag
-    tag="$(curl -fsSL "https://api.github.com/repos/$repo/releases/latest" | jq -r .tag_name)"
-    version="${tag#v}"
+    if [[ -n "$repo" ]]; then
+      local tag
+      tag="$(curl -fsSL "https://api.github.com/repos/$repo/releases/latest" | jq -r .tag_name)"
+      version="${tag#"$tag_prefix"}"
+    else
+      version="$(curl -fsSL "$latest")"
+    fi
   fi
 
   if [[ -z "$version" || "$version" == "null" ]]; then
@@ -136,6 +154,12 @@ update_one() {
     mapfile -t systems < <(jq -r '.update.arches | keys_unsorted[]' "$sources")
   fi
 
+  # Empty off GitHub, where "url" already spells out the whole address.
+  local base=""
+  if [[ -n "$repo" ]]; then
+    base="https://github.com/$repo/releases/download/${tag_prefix}${version}/"
+  fi
+
   local systems_json="{}"
   local system name arch url hash
   for system in "${systems[@]}"; do
@@ -143,10 +167,10 @@ update_one() {
       name="$(jq -r --arg s "$system" '.update.assets[$s]' "$sources")"
     else
       arch="$(jq -r --arg s "$system" '.update.arches[$s]' "$sources")"
-      name="${asset//\$\{version\}/$version}"
+      name="${template//\$\{version\}/$version}"
       name="${name//\$\{arch\}/$arch}"
     fi
-    url="https://github.com/$repo/releases/download/v${version}/${name}"
+    url="${base}${name}"
 
     echo -e "  ${YELLOW}prefetching${RESET} $name"
     hash="$(nix store prefetch-file --json --hash-type sha256 "$url" | jq -r .hash)"

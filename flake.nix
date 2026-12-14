@@ -47,11 +47,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    jzila-derivations = {
-      url = "github:jzila/nix-derivations";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     devenv = {
       url = "github:cachix/devenv/latest";
     };
@@ -116,6 +111,10 @@
         roborev-bin = pkgs-unstable.callPackage ./pkgs/roborev-bin { };
         # kata from the official release archive, same story.
         kata-bin = pkgs-unstable.callPackage ./pkgs/kata-bin { };
+        # Claude Code and Codex from their vendors' release builds. Both
+        # release several times a week and nixpkgs trails them.
+        claude-code-bin = pkgs-unstable.callPackage ./pkgs/claude-code-bin { };
+        codex-bin = pkgs-unstable.callPackage ./pkgs/codex-bin { };
       } // lib.optionalAttrs (pkgs-unstable.stdenv.hostPlatform.system == "x86_64-linux") {
         # ollama with ROCm from the official release archives. nixpkgs builds
         # it against its own ROCm and trails upstream by several releases,
