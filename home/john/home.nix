@@ -1,10 +1,8 @@
-{ config, pkgs, pkgs-unstable, lib, nix-vscode-extensions, isLinux, isDarwin, localPkgs, ... }@inputs:
+{ config, pkgs, pkgs-unstable, lib, isLinux, isDarwin, localPkgs, ... }@inputs:
 
 let
   system = pkgs.stdenv.hostPlatform.system;
   homeDir = if isDarwin then "/Users/john" else "/home/john";
-
-  vscode-extensions = nix-vscode-extensions.extensions.${system};
 
   # Linux-only inputs (may be null on darwin)
   pkgs-jzila = inputs.pkgs-jzila or null;
@@ -288,16 +286,6 @@ in
       # Auto window rename
       set-window-option -g automatic-rename on
     '';
-  };
-  programs.vscode = {
-    enable = true;
-    package = pkgs-unstable.vscode;
-    profiles.default.extensions = with vscode-extensions.vscode-marketplace; [
-      pkgs.vscode-extensions.github.copilot
-    ] ++ [
-      ms-vscode.vscode-typescript-next
-      bradlc.vscode-tailwindcss
-    ];
   };
   home.sessionVariables = {
     EDITOR = "nvim";

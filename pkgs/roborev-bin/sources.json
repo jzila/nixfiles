@@ -1,21 +1,21 @@
 {
-  "version": "0.75.0",
+  "version": "0.80.0",
   "systems": {
     "aarch64-darwin": {
-      "url": "https://github.com/kenn-io/roborev/releases/download/v0.75.0/roborev_0.75.0_darwin_arm64.tar.gz",
-      "hash": "sha256-aROxlc5S2NjcwrqW93u9MYyryRX7UU0sc6L8QEeWRNc="
+      "url": "https://github.com/kenn-io/roborev/releases/download/v0.80.0/roborev_0.80.0_darwin_arm64.tar.gz",
+      "hash": "sha256-h6zEJctotHut4RAxpr1VMMgt86Qj3lDe/3xtIgY0dmc="
     },
     "x86_64-darwin": {
-      "url": "https://github.com/kenn-io/roborev/releases/download/v0.75.0/roborev_0.75.0_darwin_amd64.tar.gz",
-      "hash": "sha256-o+q7cRVzaHXbX42KU6I0Hy1+xhayOIdHDHAmEyi6dIQ="
+      "url": "https://github.com/kenn-io/roborev/releases/download/v0.80.0/roborev_0.80.0_darwin_amd64.tar.gz",
+      "hash": "sha256-GrtywsM45UUzG8mYQdmrs4QM47S9lAMJ8MVYy1pZiz4="
     },
     "aarch64-linux": {
-      "url": "https://github.com/kenn-io/roborev/releases/download/v0.75.0/roborev_0.75.0_linux_arm64.tar.gz",
-      "hash": "sha256-xKyD3MlNO9cmK7lkg2zZGRcKZIggXpdfhrYgCUG9GlM="
+      "url": "https://github.com/kenn-io/roborev/releases/download/v0.80.0/roborev_0.80.0_linux_arm64.tar.gz",
+      "hash": "sha256-aNO7ZJuEChjq8Thn1jpV7+MhuhWtui3ZGJyxi5VnEJA="
     },
     "x86_64-linux": {
-      "url": "https://github.com/kenn-io/roborev/releases/download/v0.75.0/roborev_0.75.0_linux_amd64.tar.gz",
-      "hash": "sha256-UkjF6fwT4wfVz8yBepdl6lSK7xfaWXIwxRS07ing20s="
+      "url": "https://github.com/kenn-io/roborev/releases/download/v0.80.0/roborev_0.80.0_linux_amd64.tar.gz",
+      "hash": "sha256-1YCKrWrHiXsWAGK6CJHnKooRtoxfuuzvmrRrph4PgTo="
     }
   },
   "update": {

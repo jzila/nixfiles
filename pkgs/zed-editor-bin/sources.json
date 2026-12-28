@@ -1,13 +1,13 @@
 {
-  "version": "1.28.1",
+  "version": "1.33.0",
   "systems": {
     "aarch64-darwin": {
-      "url": "https://github.com/zed-industries/zed/releases/download/v1.28.1/Zed-aarch64.dmg",
-      "hash": "sha256-DKGk8eieOCX0mvJvoxr88Mw+UNofS6mInwc19fC+/+Q="
+      "url": "https://github.com/zed-industries/zed/releases/download/v1.33.0/Zed-aarch64.dmg",
+      "hash": "sha256-XYBJfQRqgCubn0GKNaP/b/Mcy2kby7pDKKjwFo5iaTg="
     },
     "x86_64-darwin": {
-      "url": "https://github.com/zed-industries/zed/releases/download/v1.28.1/Zed-x86_64.dmg",
-      "hash": "sha256-5uGjhfconWZ/cw8RyUgWHKRi/iZ5SIsNcoSBc2ONZ0k="
+      "url": "https://github.com/zed-industries/zed/releases/download/v1.33.0/Zed-x86_64.dmg",
+      "hash": "sha256-QfmTpwL2St6dF/cX+qfqmIi5WG1dNfSTg0k3yIkBdpU="
     }
   },
   "update": {

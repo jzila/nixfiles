@@ -23,7 +23,7 @@ nix build .#nixosConfigurations.asus-iso.config.system.build.isoImage
 ### Development Environment
 The system includes development tools installed via both NixOS packages and Home Manager:
 - Languages: Python 3, Node.js 22, Go, Bun
-- Editors: VS Code (unstable), Zed, Neovim, LunarVim
+- Editors: Zed, Neovim, LunarVim
 - Version control: Git, Lazygit, Delta, GitHub CLI
 - Containers: Podman (with Docker compatibility), Podman Compose
 
