@@ -1,13 +1,13 @@
 {
-  "version": "0.40.16",
+  "version": "0.40.26",
   "systems": {
     "x86_64-linux": {
-      "url": "https://github.com/ollama/ollama/releases/download/v0.40.16/ollama-linux-amd64.tar.zst",
-      "hash": "sha256-h7+vsqy8ibLmob4KkEPeaqdftFBpb4a8Qm5l/ESPeI0="
+      "url": "https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-linux-amd64.tar.zst",
+      "hash": "sha256-r00/2RYgkrIGJvzxwokD1F//5LMqWKEDQxIUZxIqgC0="
     },
     "x86_64-linux-rocm": {
-      "url": "https://github.com/ollama/ollama/releases/download/v0.40.16/ollama-linux-amd64-rocm.tar.zst",
-      "hash": "sha256-ULprfZ9K6bFDxcIElr+Cvll9qwoGpQJ2tjfiIVAib5s="
+      "url": "https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-linux-amd64-rocm.tar.zst",
+      "hash": "sha256-mJ4lTyX3DBZmLbewEZuRmQDEsaaTyLyD3jjg/Pk16jA="
     }
   },
   "update": {

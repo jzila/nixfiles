@@ -1,21 +1,21 @@
 {
-  "version": "0.23.0",
+  "version": "0.28.0",
   "systems": {
     "aarch64-darwin": {
-      "url": "https://github.com/kenn-io/kata/releases/download/v0.23.0/kata_0.23.0_homebrew_darwin_arm64.tar.gz",
-      "hash": "sha256-Dq13EviCfJzGvZ4NWSKEJtsSAx1gWRaGlMn/rxcXSRY="
+      "url": "https://github.com/kenn-io/kata/releases/download/v0.28.0/kata_0.28.0_homebrew_darwin_arm64.tar.gz",
+      "hash": "sha256-CJ/B2Si/1VwDWxEfktzlBEDeDwph5YUr95c4yNa6VxM="
     },
     "x86_64-darwin": {
-      "url": "https://github.com/kenn-io/kata/releases/download/v0.23.0/kata_0.23.0_homebrew_darwin_amd64.tar.gz",
-      "hash": "sha256-hRq1H2cYAFhGv2xccsADWfCwnHhdbXHf2ccTYkdlTqk="
+      "url": "https://github.com/kenn-io/kata/releases/download/v0.28.0/kata_0.28.0_homebrew_darwin_amd64.tar.gz",
+      "hash": "sha256-FB5H6swhyKQCJBsqdx4AHcZtl5B6J9vHdqq4gTG1+wU="
     },
     "aarch64-linux": {
-      "url": "https://github.com/kenn-io/kata/releases/download/v0.23.0/kata_0.23.0_homebrew_linux_arm64.tar.gz",
-      "hash": "sha256-Emajdz8R6BtBIcnPaHTg+CrnL0wRI2QLC6ZwuprLdpw="
+      "url": "https://github.com/kenn-io/kata/releases/download/v0.28.0/kata_0.28.0_homebrew_linux_arm64.tar.gz",
+      "hash": "sha256-iXabXH87QLo2ii3U04+3wYMfPDZ0t1Z/gcNKeijc/VM="
     },
     "x86_64-linux": {
-      "url": "https://github.com/kenn-io/kata/releases/download/v0.23.0/kata_0.23.0_homebrew_linux_amd64.tar.gz",
-      "hash": "sha256-TNFjKpfryK9KDJAmml4kKMFbttchth8V+IiiBouzqzE="
+      "url": "https://github.com/kenn-io/kata/releases/download/v0.28.0/kata_0.28.0_homebrew_linux_amd64.tar.gz",
+      "hash": "sha256-RvYVj8KZzMXgFCdIXeRHiOlx0bAfP0hoLza+3Xl/0Nk="
     }
   },
   "update": {
